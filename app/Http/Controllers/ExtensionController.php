@@ -2,64 +2,66 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ExtensionRequest;
 use App\Models\Extension;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class ExtensionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
-        //
+        // withCount() ajoute un attribut cards_count, calculé dans la même requête SQL
+        $extensions = Extension::withCount('cards')
+            ->orderBy('release_date')
+            ->paginate(15);
+
+        return view('extensions.index', ['extensions' => $extensions]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('extensions.create', ['extension' => new Extension]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(ExtensionRequest $request): RedirectResponse
     {
-        //
+        $extension = Extension::create($request->validated());
+
+        return redirect()->route('extensions.show', $extension)->with('success', 'Extension créée.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Extension $extension)
+    public function show(Extension $extension): View
     {
-        //
+        // Les cartes de l'extension, avec leurs types chargés en une fois (évite le problème N+1)
+        $cards = $extension->cards()
+            ->with('types')
+            ->orderBy('id')
+            ->paginate(20);
+
+        return view('extensions.show', [
+            'extension' => $extension,
+            'cards' => $cards,
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Extension $extension)
+    public function edit(Extension $extension): View
     {
-        //
+        return view('extensions.edit', ['extension' => $extension]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Extension $extension)
+    public function update(ExtensionRequest $request, Extension $extension): RedirectResponse
     {
-        //
+        $extension->update($request->validated());
+
+        return redirect()->route('extensions.show', $extension)->with('success', 'Extension modifiée.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Extension $extension)
+    public function destroy(Extension $extension): RedirectResponse
     {
-        //
+        // Les cartes de l'extension sont supprimées en cascade par la base
+        $extension->delete();
+
+        return redirect()->route('extensions.index')->with('success', 'Extension supprimée.');
     }
 }
