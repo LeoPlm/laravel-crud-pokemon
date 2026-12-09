@@ -34,16 +34,30 @@
     <table class="table table-striped align-middle">
         <thead>
         <tr>
+            <th></th>
             <th>Nom</th>
             <th>Numéro</th>
             <th>Extension</th>
             <th>Types</th>
             <th>PV</th>
+            <th>Rareté</th>
         </tr>
         </thead>
         <tbody>
         @forelse ($lastFiveCards as $card)
             <tr>
+                <td>
+                    @if ($card->image)
+                        <img
+                            src="{{ $card->image }}"
+                            alt="{{ $card->name }}"
+                            loading="lazy"
+                            class="w-full rounded-lg"
+                        >
+                    @else
+                        Image indisponible
+                    @endif
+                </td>
                 <td><a href="{{ route('cards.show', $card) }}">{{ $card->name }}</a></td>
                 <td>{{ $card->number }}</td>
                 <td><a href="{{ route('extensions.show', $card->extension) }}">{{ $card->extension->name }}</a></td>
@@ -53,6 +67,7 @@
                     @endforeach
                 </td>
                 <td>{{ $card->hp ?? '—' }}</td>
+                <td>{{ $card->rarity ?? '—' }}</td>
             </tr>
         @empty
             <tr>

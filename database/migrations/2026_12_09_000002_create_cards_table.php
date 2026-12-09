@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('number');
             $table->unsignedSmallInteger('hp')->nullable();
             $table->string('rarity')->nullable();
+            $table->string('image')->nullable();
             $table->string('api_id')->nullable()->unique();
             $table->timestamps();
         });

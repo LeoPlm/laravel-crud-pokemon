@@ -63,6 +63,7 @@ class PokemonSeeder extends Seeder
                         'number' => $cardDataApi['localId'],
                         'hp' => $cardDataApi['hp'] ?? null,
                         'rarity' => $cardDataApi['rarity'] ?? null,
+                        'image' => !empty($cardDataApi['image']) ? $cardDataApi['image'] . '/low.webp' : null   // Image basse résolution pour les listes
                     ]
                 );
 

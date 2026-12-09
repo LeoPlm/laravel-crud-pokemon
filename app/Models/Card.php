@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable(['extension_id', 'name', 'number', 'hp', 'rarity', 'api_id'])]
+#[Fillable(['extension_id', 'name', 'number', 'hp', 'rarity', 'image', 'api_id'])]
 class Card extends Model
 {
     public function extension(): BelongsTo

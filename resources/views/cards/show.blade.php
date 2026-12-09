@@ -26,6 +26,19 @@
 
         <dt class="col-sm-2">Rareté</dt>
         <dd class="col-sm-10">{{ $card->rarity ?? '—' }}</dd>
+
+        <dt class="col-sm-2"></dt>
+        <dd>
+            @if ($card->image)
+                <img
+                    src="{{ $card->image }}"
+                    alt="{{ $card->name }}"
+                    loading="lazy"
+                    class="w-full rounded-lg"
+                >
+            @else
+                Image indisponible
+           @endif
     </dl>
 
     <a href="{{ route('cards.edit', $card) }}" class="btn btn-primary">Modifier</a>
