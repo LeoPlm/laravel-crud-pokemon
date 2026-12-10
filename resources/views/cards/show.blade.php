@@ -7,7 +7,20 @@
 
     <dl class="row">
         <dt class="col-sm-2">Extension</dt>
-        <dd class="col-sm-10"><a href="{{ route('extensions.show', $card->extension) }}">{{ $card->extension->name }}</a></dd>
+        <dd class="col-sm-10">
+            <a href="{{ route('extensions.show', $card->extension) }}">
+                @if ($card->extension->logo)
+                    <img
+                        src="{{ $card->extension->logo }}"
+                        alt="Logo de {{ $card->extension->name }}"
+                        loading="lazy"
+                        style="max-width: 200px; max-height: 60px; object-fit: contain;"
+                    >
+                @else
+                    {{ $card->extension->name }}
+                @endif
+            </a>
+        </dd>
 
         <dt class="col-sm-2">Numéro</dt>
         <dd class="col-sm-10">{{ $card->number }}</dd>

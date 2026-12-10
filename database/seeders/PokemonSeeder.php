@@ -34,7 +34,9 @@ class PokemonSeeder extends Seeder
                 ['api_id' => $set['id']],
                 [
                     'name' => $set['name'],
-                    'release_date' => $set['releaseDate'] ?? null
+                    'release_date' => $set['releaseDate'] ?? null,
+                    'logo' => !empty($set['logo']) ? $set['logo'] . '.webp' : null,
+                    'symbol' => !empty($set['symbol']) ? $set['symbol'] . '.webp' : null
                 ]
             );
 

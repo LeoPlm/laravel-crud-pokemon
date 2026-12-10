@@ -3,7 +3,29 @@
 @section('title', $extension->name)
 
 @section('content')
-    <h1>{{ $extension->name }}</h1>
+    <h1>
+        {{ $extension->name }}
+        @if ($extension->logo)
+            <img
+                src="{{ $extension->logo }}"
+                alt="Logo de {{ $extension->name }}"
+                loading="lazy"
+                style="max-width: 200px; max-height: 60px; object-fit: contain;"
+            >
+        @else
+            Logo indisponible
+        @endif
+        @if ($extension->symbol)
+            <img
+                src="{{ $extension->symbol }}"
+                alt="Symbole de {{ $extension->name }}"
+                loading="lazy"
+                class="w-full rounded-lg"
+            >
+        @else
+            Symbole indisponible
+        @endif
+    </h1>
 
     <dl class="row">
         <dt class="col-sm-2">Date de sortie</dt>

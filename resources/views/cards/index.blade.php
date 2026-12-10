@@ -64,7 +64,20 @@
                     </td>
                     <td><a href="{{ route('cards.show', $card) }}">{{ $card->name }}</a></td>
                     <td>{{ $card->number }}</td>
-                    <td><a href="{{ route('extensions.show', $card->extension) }}">{{ $card->extension->name }}</a></td>
+                    <td>
+                        <a href="{{ route('extensions.show', $card->extension) }}">
+                            @if ($card->extension->logo)
+                                <img
+                                    src="{{ $card->extension->logo }}"
+                                    alt="Logo de {{ $card->extension->name }}"
+                                    loading="lazy"
+                                    style="max-width: 200px; max-height: 60px; object-fit: contain;"
+                                >
+                            @else
+                                {{ $card->extension->name }}
+                            @endif
+                        </a>
+                    </td>
                     <td>
                         @foreach ($card->types as $type)
                             <a href="{{ route('types.show', $type) }}" class="badge text-bg-secondary text-decoration-none">{{ $type->name }}</a>

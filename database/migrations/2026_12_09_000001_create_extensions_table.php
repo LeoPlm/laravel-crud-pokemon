@@ -12,6 +12,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->date('release_date')->nullable();
+            $table->string('logo')->nullable();
+            $table->string('symbol')->nullable();
             // Identifiant de l'extension dans l'API TCGdex (vide si créée à la main)
             $table->string('api_id')->nullable()->unique();
             $table->timestamps();

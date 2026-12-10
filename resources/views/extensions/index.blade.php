@@ -12,8 +12,10 @@
         <thead>
             <tr>
                 <th>Nom</th>
+                <th>Logo</th>
                 <th>Date de sortie</th>
                 <th>Cartes</th>
+                <th>Symbole</th>
                 <th class="text-end">Actions</th>
             </tr>
         </thead>
@@ -21,9 +23,33 @@
             @forelse ($extensions as $extension)
                 <tr>
                     <td><a href="{{ route('extensions.show', $extension) }}">{{ $extension->name }}</a></td>
+                    <td>
+                        @if ($extension->logo)
+                            <img
+                                src="{{ $extension->logo }}"
+                                alt="Logo de {{ $extension->name }}"
+                                loading="lazy"
+                                style="max-width: 200px; max-height: 60px; object-fit: contain;"
+                            >
+                        @else
+                            Logo indisponible
+                        @endif
+                    </td>
                     <td>{{ $extension->release_date?->format('d/m/Y') ?? '—' }}</td>
                     {{-- cards_count vient de withCount('cards') dans le contrôleur --}}
                     <td>{{ $extension->cards_count }}</td>
+                    <td>
+                        @if ($extension->symbol)
+                            <img
+                                src="{{ $extension->symbol }}"
+                                alt="Symbole de {{ $extension->name }}"
+                                loading="lazy"
+                                class="w-full rounded-lg"
+                            >
+                        @else
+                            Symbole indisponible
+                        @endif
+                    </td>
                     <td class="text-end">
                         <a href="{{ route('extensions.edit', $extension) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
                         <form method="POST" action="{{ route('extensions.destroy', $extension) }}" class="d-inline" onsubmit="return confirm('Supprimer cette extension et toutes ses cartes ?')">
