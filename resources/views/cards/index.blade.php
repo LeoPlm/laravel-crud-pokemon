@@ -51,16 +51,18 @@
             @forelse ($cards as $card)
                 <tr>
                     <td>
-                        @if ($card->image)
-                            <img
-                                src="{{ $card->image }}"
-                                alt="{{ $card->name }}"
-                                loading="lazy"
-                                class="w-full rounded-lg"
-                            >
-                        @else
-                            Image indisponible
-                        @endif
+                        <a href="{{ route('cards.show', $card) }}">
+                            @if ($card->image)
+                                <img
+                                    src="{{ $card->image }}"
+                                    alt="{{ $card->name }}"
+                                    loading="lazy"
+                                    class="w-full rounded-lg"
+                                >
+                            @else
+                                {{ $card->name }}
+                            @endif
+                        </a>
                     </td>
                     <td><a href="{{ route('cards.show', $card) }}">{{ $card->name }}</a></td>
                     <td>{{ $card->number }}</td>
