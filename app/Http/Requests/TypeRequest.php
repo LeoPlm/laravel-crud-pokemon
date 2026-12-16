@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class TypeRequest extends FormRequest
 {
@@ -15,7 +16,7 @@ class TypeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'unique:types', 'max:255'],
+            'name' => ['required', 'string', Rule::unique('types')->ignore($this->route('type')), 'max:255'],
         ];
     }
 }
